@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anand Kumar Yadav | Mechatronics Engineering Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        tech: {
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                            amber: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border {
+            position: relative;
+            background-clip: padding-box;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px; right: -2px; bottom: -2px; left: -2px;
+            z-index: -1;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4, #8b5cf6);
+            border-radius: inherit;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-in-out bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+        <i id="toast-icon" class="fas fa-check-circle text-emerald-400 dark:text-emerald-600 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium">Notification message</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/60 dark:border-slate-800/60 bg-white/75 dark:bg-slate-900/75 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Name -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-tech-cyan to-tech-violet flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        AK
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg tracking-tight group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Anand K. Yadav</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Mechatronics @ LPU</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Items -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Projects</a>
+                    <a href="#academics" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Academics</a>
+                    <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Contact</a>
+                </div>
+
+                <!-- Action Buttons & Dark Mode -->
+                <div class="flex items-center space-x-3">
+                    <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fas fa-moon dark:hidden text-lg"></i>
+                        <i class="fas fa-sun hidden dark:block text-lg text-amber-400"></i>
+                    </button>
+                    
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-tech-cyan hover:from-brand-700 hover:to-brand-600 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        Get In Touch
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-slate-700 dark:text-slate-200 font-medium hover:text-brand-600">About</a>
+            <a href="#skills" class="block py-2 text-slate-700 dark:text-slate-200 font-medium hover:text-brand-600">Skills</a>
+            <a href="#projects" class="block py-2 text-slate-700 dark:text-slate-200 font-medium hover:text-brand-600">Projects</a>
+            <a href="#academics" class="block py-2 text-slate-700 dark:text-slate-200 font-medium hover:text-brand-600">Academics</a>
+            <a href="#contact" class="block py-2 text-slate-700 dark:text-slate-200 font-medium hover:text-brand-600">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-28 pb-16 flex items-center relative overflow-hidden">
+        <!-- Decorative Background Gradients -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-brand-500/10 dark:bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-tech-cyan/10 dark:bg-tech-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-800/50 text-brand-600 dark:text-brand-400 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Mechatronics Engineering Student</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight">
+                        Hi, I'm <br>
+                        <span class="gradient-text">Anand Kumar Yadav</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-6xl text-slate-600 dark:text-slate-400 font-normal leading-relaxed">
+                        Bridging mechanical design, electronic control, and intelligent automation. Currently pursuing B.Tech in Mechatronics at <strong class="text-slate-900 dark:text-slate-100 font-semibold">Lovely Professional University</strong>.
+                    </p>
+
+                    <!-- Dynamic Tech Typing Tags -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider w-full mb-1">Core Focus Areas:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                                <i class="fas fa-rocket text-brand-500"></i> Model Rocketry
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                                <i class="fas fa-car text-tech-cyan"></i> Autonomous Line Followers
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                                <i class="fas fa-cube text-tech-emerald"></i> CAD & 3D Printing
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                                <i class="fas fa-microchip text-tech-violet"></i> Sensors & Microcontrollers
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5">
+                                <i class="fas fa-code text-amber-500"></i> Python & Logic Hackathons
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Call to action buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-brand-600 to-tech-cyan hover:from-brand-700 hover:to-brand-600 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all flex items-center gap-2 transform hover:-translate-y-0.5">
+                            <i class="fas fa-briefcase"></i> View Projects
+                        </a>
+                        <button onclick="copyToClipboard('anandyaduvanshi780@gmail.com', 'Email address copied!')" class="px-6 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 shadow-sm transition-all flex items-center gap-2">
+                            <i class="fas fa-copy text-brand-500"></i> Copy Contact Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Hero Graphic / Profile Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 via-tech-cyan to-tech-violet rounded-3xl blur opacity-30 group-hover:opacity-100 transition duration-1000"></div>
+                        <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                                        <i class="fas fa-graduation-cap text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-sm">Lovely Professional Univ.</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Phagwara, Punjab</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">Active Student</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Degree</span>
+                                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">B.Tech Mechatronics Engineering</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Core Focus</span>
+                                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Robotics, Rocketry & Automation</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Competitions</span>
+                                    <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">Line Follower & Hackathons</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
+                                <span class="text-slate-500"><i class="fas fa-map-marker-alt text-brand-500 mr-1"></i> India</span>
+                                <span class="text-slate-500"><i class="fas fa-envelope text-tech-cyan mr-1"></i> Available for Internships</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">Background & Philosophy</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Engineering Interdisciplinary Solutions</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-600 to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mechatronics Approach</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Integrating mechanical hardware, electronic sensors, and microcontroller logic to build functional robotics and dynamic control systems.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-tech-cyan/10 text-tech-cyan flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Competitions & Workshops</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Active participant in robotics line-following challenges, hackathons, and intensive hands-on workshops including rocket fabrication.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-tech-violet/10 text-tech-violet flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Rapid Prototyping</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Practical experience with CAD modeling, 3D printing in additive manufacturing labs, microcontrollers, and sensor calibration.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Tools Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">Technical Competency</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Skills & Tools Stack</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-600 to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Group 1 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fab fa-python text-2xl text-brand-500"></i>
+                        <h4 class="font-bold">Programming</h4>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Python</span>
+                                <span class="text-brand-500">Advanced</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-brand-500 h-full rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Data Analysis (openpyxl, NumPy)</span>
+                                <span class="text-brand-500">Intermediate</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-brand-500 h-full rounded-full w-[75%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Group 2 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-drafting-compass text-2xl text-tech-cyan"></i>
+                        <h4 class="font-bold">CAD & Design</h4>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>AutoCAD / Solid Modeling</span>
+                                <span class="text-tech-cyan">Proficient</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tech-cyan h-full rounded-full w-[80%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Engineering Drawings</span>
+                                <span class="text-tech-cyan">Advanced</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tech-cyan h-full rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Group 3 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-print text-2xl text-tech-emerald"></i>
+                        <h4 class="font-bold">Manufacturing</h4>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Additive Manufacturing / 3D Print</span>
+                                <span class="text-tech-emerald">Hands-on</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tech-emerald h-full rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Rapid Prototyping</span>
+                                <span class="text-tech-emerald">Intermediate</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-tech-emerald h-full rounded-full w-[75%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Group 4 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-laptop-code text-2xl text-tech-violet"></i>
+                        <h4 class="font-bold">Hardware & Tools</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">Arduino IDE</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">IR / Ultrasonic Sensors</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">Motor Drivers (L298N)</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">VS Code</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">Git & GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">Portfolio Highlights</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects & Competitions</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-600 to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1: Model Rocket Workshop -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="p-6 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-br from-rose-50 to-white dark:from-slate-800/50 dark:to-slate-900">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg mb-3 shadow-md">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">3-Day Model Rocketry Workshop</h3>
+                        <p class="text-xs text-rose-600 dark:text-rose-400 font-medium mt-1">Aerospace & Hands-on Fabrication</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Participated in an intensive 3-day rocketry workshop where we designed, assembled, balanced, and successfully launched a model rocket. Gained insights into aerodynamic stability, fin placement, solid motor propulsion, and parachute deployment mechanisms.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Model Rocketry</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Aerodynamics</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Recovery Deployment</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Line Follower Robot Competitions -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="p-6 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-br from-tech-cyan/10 to-white dark:from-slate-800/50 dark:to-slate-900">
+                        <div class="w-10 h-10 rounded-xl bg-tech-cyan text-white flex items-center justify-center text-lg mb-3 shadow-md">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Autonomous Line Follower Car Competitions</h3>
+                        <p class="text-xs text-tech-cyan font-medium mt-1">Robotics & Track Racing Competitions</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Engineered and tuned autonomous Line Following Cars to compete in multiple tech competitions. Programmed IR sensor array calibration, PID speed control, and motor drivers for high-speed precision navigation along sharp track curves.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">IR Sensors Array</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">PID Control</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Motor Drivers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Tic-Tac-Toe Hackathon -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="p-6 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-br from-tech-violet/10 to-white dark:from-slate-800/50 dark:to-slate-900">
+                        <div class="w-10 h-10 rounded-xl bg-tech-violet text-white flex items-center justify-center text-lg mb-3 shadow-md">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Tic-Tac-Toe Game (Hackathon Project)</h3>
+                        <p class="text-xs text-tech-violet font-medium mt-1">Software Hackathon & Game Logic</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Participated in a fast-paced coding hackathon to build a complete interactive Tic-Tac-Toe game. Implemented win/draw state algorithms, dynamic board rendering, turn management, and clean user interface interactions under tight time constraints.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Game Logic Algorithms</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Python / JS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Hackathon Sprint</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Obstacle Detection -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-md hover:shadow-xl transition-all flex flex-col">
+                    <div class="p-6 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-br from-brand-50 to-white dark:from-slate-800/50 dark:to-slate-900">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center text-lg mb-3 shadow-md">
+                            <i class="fas fa-radar"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Smart Obstacle Detection & Distance Analysis</h3>
+                        <p class="text-xs text-brand-600 dark:text-brand-400 font-medium mt-1">Mechatronics & Sensor Integration</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Developed a sensor-driven system calculating real-time distance measurements to detect static and dynamic obstacles using ultrasonic sensors and custom microcontroller programming.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Ultrasonic Sensors</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Arduino / Microcontrollers</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Real-Time Alerts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coursework Section -->
+    <section id="academics" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">Academic Foundation</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Relevant Coursework</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-brand-600 to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Course Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        01
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Solid Mechanics</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Stress-strain relations, torsional shear, beam deflections, and material strength analysis.</p>
+                    </div>
+                </div>
+
+                <!-- Course Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-xl bg-tech-cyan/10 text-tech-cyan flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        02
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Differential Equations</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Mathematical modeling of dynamic mechanical and electrical physical systems.</p>
+                    </div>
+                </div>
+
+                <!-- Course Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-xl bg-tech-emerald/10 text-tech-emerald flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        03
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Engineering Physics</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Electromagnetism, wave optics, semiconductor physics, and sensor principles.</p>
+                    </div>
+                </div>
+
+                <!-- Course Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-xl bg-tech-violet/10 text-tech-violet flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        04
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Computer-Aided Design (CAD)</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">2D drafting, 3D solid modeling, orthographic projections, and assembly design.</p>
+                    </div>
+                </div>
+
+                <!-- Course Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        05
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Python Programming</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Data structures, logic building, algorithmic automation, and excel sheet automation.</p>
+                    </div>
+                </div>
+
+                <!-- Course Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        06
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base mb-1">Fluid Mechanics & Thermodynamics</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Fluid dynamics, pressure systems, heat transfer, and energy conversion cycles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Links Section -->
+    <section id="contact" class="py-20 bg-slate-100/60 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">Get Connected</h2>
+                        <h3 class="text-3xl font-extrabold tracking-tight">Let's Collaborate</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 leading-relaxed">
+                            Interested in mechatronics projects, engineering internships, or technical discussions? Feel free to reach out directly.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Email Card -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-medium">Email Address</p>
+                                    <p class="text-sm font-semibold select-all">anandyaduvanshi780@gmail.com</p>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('anandyaduvanshi780@gmail.com', 'Email copied to clipboard!')" class="p-2 text-slate-400 hover:text-brand-500 transition-colors">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-tech-cyan/10 text-tech-cyan flex items-center justify-center">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Institution</p>
+                                <p class="text-sm font-semibold">Lovely Professional University, Punjab, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="pt-4">
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Profiles & Socials</p>
+                        <div class="flex items-center space-x-3">
+                            <!-- LinkedIn -->
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-all">
+                                <i class="fab fa-linkedin-in text-lg"></i>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram Profile" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-pink-600 hover:text-white dark:hover:bg-pink-600 transition-all">
+                                <i class="fab fa-instagram text-lg"></i>
+                            </a>
+                            <!-- GitHub -->
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" title="GitHub Profile" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-slate-800 hover:text-white dark:hover:bg-slate-700 transition-all">
+                                <i class="fab fa-github text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Simulation -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                        <h4 class="text-xl font-bold mb-2">Send a Message</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Your Name</label>
+                                <input type="text" required placeholder="e.g. John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Your Email</label>
+                                <input type="email" required placeholder="e.g. john@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Subject</label>
+                            <input type="text" required placeholder="Project Collaboration / Academic Query" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Message</label>
+                            <textarea rows="4" required placeholder="Type your message here..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-brand-600 to-tech-cyan hover:from-brand-700 hover:to-brand-600 shadow-md transition-all">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Anand Kumar Yadav. All rights reserved. | Mechatronics Engineering Student at LPU</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        // System preference default
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            showToast('Theme updated!');
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking nav item
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copy to clipboard helper
+        function copyToClipboard(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Custom Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Contact Form Submission Handling
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            showToast('Message sent successfully!');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
